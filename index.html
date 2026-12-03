@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Diy — Prototype Oslo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Écran 1 : Wow fixture -->
+    <section id="screen-wow" class="screen active" aria-label="Restylage">
+      <header class="topbar">
+        <div class="brand">Diy</div>
+        <span class="chip">Fixture Léa · échantillon</span>
+      </header>
+      <div class="hero-copy">
+        <h1>Votre pièce, réinventée</h1>
+        <p>Restylage fixture — pas d’API live. Touchez « Après » pour continuer.</p>
+      </div>
+      <div class="compare" id="compare">
+        <div class="panel before" aria-label="Avant">
+          <div class="room-scene room-before">
+            <div class="wall"></div>
+            <div class="floor"></div>
+            <div class="window"></div>
+            <div class="sofa"></div>
+            <div class="plant"></div>
+          </div>
+          <span class="panel-label">Avant</span>
+        </div>
+        <div class="panel after" aria-label="Après">
+          <div class="room-scene room-after" id="wow-scene">
+            <div class="wall wall-styled"></div>
+            <div class="floor floor-styled"></div>
+            <div class="window window-styled"></div>
+            <div class="sofa sofa-styled"></div>
+            <div class="plant plant-styled"></div>
+            <div class="shelf-fixture" aria-hidden="true">
+              <div class="shelf-frame"></div>
+            </div>
+          </div>
+          <span class="panel-label">Après</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-to-tap">Continuer · choisir une étagère</button>
+      </div>
+    </section>
+
+    <!-- Écran 2 : Tap hotspot -->
+    <section id="screen-tap" class="screen" aria-label="Sélection étagère">
+      <header class="topbar">
+        <div class="brand">Diy</div>
+        <span class="chip">Tap · Oslo</span>
+      </header>
+      <div class="hero-copy compact">
+        <h1>Touchez l’étagère</h1>
+        <p>Zone active sur le meuble Oslo (fabricable).</p>
+      </div>
+      <div class="tap-stage">
+        <div class="room-scene room-after large" id="tap-scene">
+          <div class="wall wall-styled"></div>
+          <div class="floor floor-styled"></div>
+          <div class="window window-styled"></div>
+          <div class="sofa sofa-styled"></div>
+          <div class="plant plant-styled"></div>
+          <button type="button" class="hotspot" id="hotspot-oslo" aria-label="Étagère Oslo">
+            <span class="hotspot-ring"></span>
+            <span class="hotspot-label">Oslo · fabricable</span>
+            <div class="shelf-visual" id="tap-shelf-visual">
+              <div class="sv-side left"></div>
+              <div class="sv-side right"></div>
+              <div class="sv-shelf" data-i="0"></div>
+              <div class="sv-shelf" data-i="1"></div>
+              <div class="sv-shelf" data-i="2"></div>
+              <div class="sv-shelf" data-i="3"></div>
+            </div>
+          </button>
+        </div>
+      </div>
+      <p class="hint" id="tap-hint">Appuyez sur le hotspot Oslo pour ouvrir Mode 1.</p>
+    </section>
+
+    <!-- Écran 3 : 3 questions -->
+    <section id="screen-questions" class="screen" aria-label="Questions">
+      <header class="topbar">
+        <div class="brand">Diy</div>
+        <span class="chip">3 questions max</span>
+      </header>
+      <div class="q-progress" aria-hidden="true">
+        <span class="q-dot" data-step="0"></span>
+        <span class="q-dot" data-step="1"></span>
+        <span class="q-dot" data-step="2"></span>
+      </div>
+      <div class="q-card" id="q-card">
+        <p class="q-kicker">Question <span id="q-num">1</span> / 3</p>
+        <h2 id="q-title">Largeur souhaitée du meuble</h2>
+        <p class="q-help" id="q-help">En cm — pas la largeur du mur. Max 190 cm (mur 200 − marges 5+5).</p>
+        <div class="q-input-row" id="q-input-row">
+          <input type="number" id="q-input" inputmode="decimal" min="40" max="190" step="1" value="120" />
+          <span class="unit" id="q-unit">cm</span>
+        </div>
+        <div class="q-thicks hidden" id="q-thicks">
+          <button type="button" class="thick-opt" data-mm="15">15 mm</button>
+          <button type="button" class="thick-opt selected" data-mm="18">18 mm</button>
+          <button type="button" class="thick-opt" data-mm="22">22 mm</button>
+        </div>
+        <p class="q-error hidden" id="q-error"></p>
+        <div class="q-actions">
+          <button type="button" class="btn ghost" id="btn-q-skip">Garder défaut</button>
+          <button type="button" class="btn primary" id="btn-q-next">Suivant</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Écran 4 : Cut list + overlay + chat -->
+    <section id="screen-build" class="screen" aria-label="Plan de découpe">
+      <header class="topbar">
+        <div class="brand">Diy</div>
+        <span class="chip">Oslo · Mode 1</span>
+      </header>
+
+      <div class="build-grid">
+        <div class="overlay-panel">
+          <div class="dims-bar" id="dims-bar">
+            <span>L <strong id="dim-w">120</strong> cm</span>
+            <span>H <strong id="dim-h">180</strong> cm</span>
+            <span>P <strong id="dim-d">30</strong> cm</span>
+            <span>e <strong id="dim-e">18</strong> mm</span>
+            <span>N <strong id="dim-n">4</strong></span>
+          </div>
+          <div class="parametric" id="parametric" aria-label="Overlay paramétrique">
+            <div class="para-side left"></div>
+            <div class="para-side right"></div>
+            <!-- shelves injected -->
+          </div>
+          <p class="photo-lock">Photo restyle verrouillée · seules dims / overlay / cut list bougent</p>
+          <div class="verify" id="verify-badge">W = longueur tablette + 2e ✓</div>
+        </div>
+
+        <div class="cutlist-panel">
+          <h2>Liste de découpes</h2>
+          <table class="cut-table" id="cut-table">
+            <thead>
+              <tr>
+                <th>Pièce</th>
+                <th>Qté</th>
+                <th>Dims (cm)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="gap-line" id="gap-line">Entretoise claire · clearGap = — cm</p>
+        </div>
+
+        <div class="chat-panel">
+          <h2>Modifier par chat</h2>
+          <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+          <form class="chat-form" id="chat-form">
+            <input type="text" id="chat-input" placeholder="ex. un peu plus large" autocomplete="off" />
+            <button type="submit" class="btn primary small">Envoyer</button>
+          </form>
+          <div class="chat-suggestions">
+            <button type="button" class="sug" data-msg="Fais-la un peu plus large et ajoute une étagère">+10 cm et +1 étagère</button>
+            <button type="button" class="sug" data-msg="un peu plus large">un peu plus large</button>
+            <button type="button" class="sug" data-msg="largeur 200">largeur 200</button>
+            <button type="button" class="sug" data-msg="explique l'état">explique l'état</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="tests">
+        <summary>Tests T1–T6 (démo)</summary>
+        <ul id="test-list">
+          <li data-t="T1">T1 Wow fixture visible</li>
+          <li data-t="T2">T2 Hotspot Oslo sélectionné</li>
+          <li data-t="T3">T3 ≤3 questions renseignées</li>
+          <li data-t="T4">T4 Cut list cohérente (W = L + 2e ±0,1)</li>
+          <li data-t="T5">T5 Dual chat « +10 cm et +1 étagère » → W130 N5, sans regen photo</li>
+          <li data-t="T6">T6 Refus largeur impossible (&gt; max 190)</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

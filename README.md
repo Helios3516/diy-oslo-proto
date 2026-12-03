@@ -1,1 +1,0 @@
-# diy-oslo-proto
